@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Modo Manager - OneBlock</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Page de connexion/inscription -->
+    <div id="auth-page" class="page active">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1>🛡️ Super Modo Manager</h1>
+                <p>Gestion OneBlock Minecraft</p>
+            </div>
+            
+            <div class="auth-forms">
+                <!-- Formulaire de connexion -->
+                <div id="login-form" class="auth-form active">
+                    <h2>Connexion</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="login-username">Nom d'utilisateur</label>
+                            <input type="text" id="login-username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Mot de passe</label>
+                            <input type="password" id="login-password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Se connecter</button>
+                    </form>
+                    <p class="switch-form">
+                        Pas de compte ? <a href="#" id="show-register">S'inscrire</a>
+                    </p>
+                </div>
+
+                <!-- Formulaire d'inscription -->
+                <div id="register-form" class="auth-form">
+                    <h2>Inscription</h2>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="register-username">Nom d'utilisateur</label>
+                            <input type="text" id="register-username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Mot de passe (min. 6 caractères)</label>
+                            <input type="password" id="register-password" name="password" required minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm">Confirmer le mot de passe</label>
+                            <input type="password" id="register-confirm" name="confirmPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">S'inscrire</button>
+                    </form>
+                    <p class="switch-form">
+                        Déjà un compte ? <a href="#" id="show-login">Se connecter</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page principale -->
+    <div id="main-page" class="page">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🛡️ Super Modo Manager</h1>
+                <div class="header-actions">
+                    <span id="username-display"></span>
+                    <button id="logout-btn" class="btn btn-secondary">Déconnexion</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-content">
+                <button class="nav-btn active" data-section="dashboard">📊 Dashboard</button>
+                <button class="nav-btn" data-section="double-accounts">👥 Double Comptes</button>
+                <button class="nav-btn" data-section="statues">🗿 Statues</button>
+                <button class="nav-btn" data-section="sanctions">⚠️ Sanctions</button>
+                <button class="nav-btn" data-section="demandes">📝 Demandes</button>
+                <button class="nav-btn" data-section="search">🔍 Recherche</button>
+            </div>
+        </nav>
+
+        <!-- Contenu principal -->
+        <main class="main-content">
+            <!-- Dashboard -->
+            <section id="dashboard" class="section active">
+                <h2>📊 Dashboard</h2>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <h3>Double Comptes</h3>
+                        <p class="card-number" id="dashboard-double-count">-</p>
+                    </div>
+                    <div class="card">
+                        <h3>Statues</h3>
+                        <p class="card-number" id="dashboard-statues-count">-</p>
+                    </div>
+                    <div class="card">
+                        <h3>Sanctions</h3>
+                        <p class="card-number" id="dashboard-sanctions-count">-</p>
+                    </div>
+                    <div class="card">
+                        <h3>Demandes en attente</h3>
+                        <p class="card-number" id="dashboard-demandes-count">-</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Double Comptes -->
+            <section id="double-accounts" class="section">
+                <h2>👥 Double Comptes</h2>
+                
+                <form id="doubleAccountForm" class="form-container">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pseudo1">Pseudo 1</label>
+                            <input type="text" id="pseudo1" name="pseudo1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pseudo2">Pseudo 2</label>
+                            <input type="text" id="pseudo2" name="pseudo2" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="doubleType">Type</label>
+                            <select id="doubleType" name="type" required>
+                                <option value="freres">Frères</option>
+                                <option value="double">Double Compte</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="doubleNotes">Notes</label>
+                        <textarea id="doubleNotes" name="notes" placeholder="Notes supplémentaires..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Ajouter</button>
+                    <button type="button" id="cancelEditDouble" class="btn btn-secondary" style="display: none;">Annuler</button>
+                </form>
+
+                <div class="table-container">
+                    <table id="doubleAccountsTable">
+                        <thead>
+                            <tr>
+                                <th>Pseudo 1</th>
+                                <th>Pseudo 2</th>
+                                <th>Type</th>
+                                <th>Notes</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Statues -->
+            <section id="statues" class="section">
+                <h2>🗿 Statues OneBlock</h2>
+                
+                <form id="statueForm" class="form-container">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pseudoJoueur">Pseudo Joueur</label>
+                            <input type="text" id="pseudoJoueur" name="pseudo_joueur" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="proprietaireOb">Propriétaire OB</label>
+                            <input type="text" id="proprietaireOb" name="proprietaire_ob" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="coordX">X</label>
+                            <input type="number" id="coordX" name="x" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="coordY">Y</label>
+                            <input type="number" id="coordY" name="y" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="coordZ">Z</label>
+                            <input type="number" id="coordZ" name="z" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="statueNotes">Notes</label>
+                        <textarea id="statueNotes" name="notes" placeholder="Notes supplémentaires..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Ajouter Statue</button>
+                    <button type="button" id="cancelEditStatue" class="btn btn-secondary" style="display: none;">Annuler</button>
+                </form>
+
+                <div class="table-container">
+                    <table id="statuesTable">
+                        <thead>
+                            <tr>
+                                <th>Pseudo Joueur</th>
+                                <th>Propriétaire OB</th>
+                                <th>Coordonnées</th>
+                                <th>Notes</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Sanctions -->
+            <section id="sanctions" class="section">
+                <h2>⚠️ Sanctions & Notes</h2>
+                
+                <form id="sanctionForm" class="form-container">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sanctionPseudo">Pseudo</label>
+                            <input type="text" id="sanctionPseudo" name="pseudo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sanctionType">Type</label>
+                            <select id="sanctionType" name="type" required>
+                                <option value="avertissement">Avertissement</option>
+                                <option value="mute">Mute</option>
+                                <option value="ban">Ban</option>
+                                <option value="note">Note</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="sanctionDuree">Durée</label>
+                            <input type="text" id="sanctionDuree" name="duree" placeholder="24h, 7j, permanent...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sanctionDescription">Description</label>
+                        <textarea id="sanctionDescription" name="description" placeholder="Description de la sanction ou note..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Ajouter</button>
+                </form>
+
+                <div class="table-container">
+                    <table id="sanctionsTable">
+                        <thead>
+                            <tr>
+                                <th>Pseudo</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Durée</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Demandes Spéciales -->
+            <section id="demandes" class="section">
+                <h2>📝 Demandes Spéciales</h2>
+                
+                <form id="demandeForm" class="form-container">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="demandeTitre">Titre</label>
+                            <input type="text" id="demandeTitre" name="titre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="demandePriorite">Priorité</label>
+                            <select id="demandePriorite" name="priorite">
+                                <option value="basse">Basse</option>
+                                <option value="normale" selected>Normale</option>
+                                <option value="haute">Haute</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="demandeDescription">Description</label>
+                        <textarea id="demandeDescription" name="description" placeholder="Description détaillée..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Ajouter Demande</button>
+                </form>
+
+                <div class="table-container">
+                    <table id="demandesTable">
+                        <thead>
+                            <tr>
+                                <th>Titre</th>
+                                <th>Description</th>
+                                <th>Priorité</th>
+                                <th>Statut</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Recherche -->
+            <section id="search" class="section">
+                <h2>🔍 Recherche par Pseudo</h2>
+                
+                <div class="search-container">
+                    <div class="form-group">
+                        <label for="searchPseudo">Rechercher un pseudo</label>
+                        <div class="search-input-group">
+                            <input type="text" id="searchPseudo" placeholder="Entrez un pseudo...">
+                            <button id="searchBtn" class="btn btn-primary">Rechercher</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="searchResults" class="search-results">
+                    <!-- Les résultats seront affichés ici -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Messages de notification -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Script JavaScript -->
+    <script>
+        // Variables globales
+        let currentEditId = null;
+        let currentEditType = null;
+
+        // Utilitaires
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('fr-FR') + ' ' + date.toLocaleTimeString('fr-FR', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+        }
+
+        // Gestion de l'authentification
+        function checkAuth() {
+            fetch('/api/check-auth')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.authenticated) {
+                        document.getElementById('username-display').textContent = data.username;
+                        document.getElementById('auth-page').classList.remove('active');
+                        document.getElementById('main-page').classList.add('active');
+                        loadDashboard();
+                    } else {
+                        document.getElementById('main-page').classList.remove('active');
+                        document.getElementById('auth-page').classList.add('active');
+                    }
+                });
+        }
+
+        function switchAuthForm(formType) {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            
+            if (formType === 'register') {
+                loginForm.classList.remove('active');
+                registerForm.classList.add('active');
+            } else {
+                registerForm.classList.remove('active');
+                loginForm.classList.add('active');
+            }
+        }
+
+        // Gestion des sections
+        function showSection(sectionId) {
+            // Masquer toutes les sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Désactiver tous les boutons de navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Afficher la section demandée
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelector(`[data-section="${sectionId}"]`).classList.add('active');
+            
+            // Charger les données de la section
+            switch(sectionId) {
+                case 'dashboard':
+                    loadDashboard();
+                    break;
+                case 'double-accounts':
+                    loadDoubleAccounts();
+                    break;
+                case 'statues':
+                    loadStatues();
+                    break;
+                case 'sanctions':
+                    loadSanctions();
+                    break;
+                case 'demandes':
+                    loadDemandes();
+                    break;
+            }
+        }
+
+        // Dashboard
+        function loadDashboard() {
+            Promise.all([
+                fetch('/api/double-accounts').then(r => r.json()),
+                fetch('/api/statues').then(r => r.json()),
+                fetch('/api/sanctions').then(r => r.json()),
+                fetch('/api/demandes-speciales').then(r => r.json())
+            ]).then(([doubleAccounts, statues, sanctions, demandes]) => {
+                document.getElementById('dashboard-double-count').textContent = doubleAccounts.length;
+                document.getElementById('dashboard-statues-count').textContent = statues.length;
+                document.getElementById('dashboard-sanctions-count').textContent = sanctions.length;
+                document.getElementById('dashboard-demandes-count').textContent = 
+                    demandes.filter(d => d.statut === 'en_attente').length;
+            }).catch(error => {
+                console.error('Erreur lors du chargement du dashboard:', error);
+            });
+        }
+
+        // Double Comptes
+        function loadDoubleAccounts() {
+            fetch('/api/double-accounts')
+                .then(response => response.json())
+                .then(data => {
+                    const tbody = document.querySelector('#doubleAccountsTable tbody');
+                    tbody.innerHTML = '';
+                    
+                    data.forEach(account => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${account.pseudo1}</td>
+                            <td>${account.pseudo2}</td>
+                            <td><span class="badge ${account.type}">${account.type === 'freres' ? 'Frères' : 'Double Compte'}</span></td>
+                            <td>${account.notes || '-'}</td>
+                            <td>${formatDate(account.created_at)}</td>
+                            <td class="actions">
+                                <button class="btn-small btn-edit" onclick="editDoubleAccount(${account.id})">✏️</button>
+                                <button class="btn-small btn-delete" onclick="deleteDoubleAccount(${account.id})">🗑️</button>
+                            </td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                })
+                .catch(error => {
+                    showNotification('Erreur lors du chargement des double comptes', 'error');
+                });
+        }
+
+        function editDoubleAccount(id) {
+            fetch('/api/double-accounts')
+                .then(response => response.json())
+                .then(data => {
+                    const account = data.find(a => a.id === id);
+                    if (account) {
+                        document.getElementById('pseudo1').value = account.pseudo1;
+                        document.getElementById('pseudo2').value = account.pseudo2;
+                        document.getElementById('doubleType').value = account.type;
+                        document.getElementById('doubleNotes').value = account.notes || '';
+                        
+                        currentEditId = id;
+                        currentEditType = 'double-account';
+                        
+                        document.querySelector('#doubleAccountForm button[type="submit"]').textContent = 'Modifier';
+                        document.getElementById('cancelEditDouble').style.display = 'inline-block';
+                    }
+                });
+        }
+
+        function cancelEditDouble() {
+            document.getElementById('doubleAccountForm').reset();
+            currentEditId = null;
+            currentEditType = null;
+            document.querySelector('#doubleAccountForm button[type="submit"]').textContent = 'Ajouter';
+            document.getElementById('cancelEditDouble').style.display = 'none';
+        }
+
+        function deleteDoubleAccount(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette entrée ?')) {
+                fetch(`/api/double-accounts/${id}`, { method: 'DELETE' })
+                    .then(response => response.json())
+                    .then(data => {
+                        showNotification(data.message);
+                        loadDoubleAccounts();
+                    })
+                    .catch(error => {
+                        showNotification('Erreur lors de la suppression', 'error');
+                    });
+            }
+        }
+
+        // Statues
+        function loadStatues() {
+            fetch('/api/statues')
+                .then(response => response.json())
+                .then(data => {
+                    const tbody = document.querySelector('#statuesTable tbody');
+                    tbody.innerHTML = '';
+                    
+                    data.forEach(statue => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${statue.pseudo_joueur}</td>
+                            <td>${statue.proprietaire_ob}</td>
+                            <td>${statue.x}, ${statue.y}, ${statue.z}</td>
+                            <td>${statue.notes || '-'}</td>
+                            <td>${formatDate(statue.created_at)}</td>
+                            <td class="actions">
+                                <button class="btn-small btn-edit" onclick="editStatue(${statue.id})">✏️</button>
+                                <button class="btn-small btn-delete" onclick="deleteStatue(${statue.id})">🗑️</button>
+                            </td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                })
+                .catch(error => {
+                    showNotification('Erreur lors du chargement des statues', 'error');
+                });
+        }
+
+        function editStatue(id) {
+            fetch('/api/statues')
+                .then(response => response.json())
+                .then(data => {
+                    const statue = data.find(s => s.id === id);
+                    if (statue) {
+                        document.getElementById('pseudoJoueur').value = statue.pseudo_joueur;
+                        document.getElementById('proprietaireOb').value = statue.proprietaire_ob;
+                        document.getElementById('coordX').value = statue.x;
+                        document.getElementById('coordY').value = statue.y;
+                        document.getElementById('coordZ').value = statue.z;
+                        document.getElementById('statueNotes').value = statue.notes || '';
+                        
+                        currentEditId = id;
+                        currentEditType = 'statue';
+                        
+                        document.querySelector('#statueForm button[type="submit"]').textContent = 'Modifier Statue';
+                        document.getElementById('cancelEditStatue').style.display = 'inline-block';
+                    }
+                });
+        }
+
+        function cancelEditStatue() {
+            document.getElementById('statueForm').reset();
+            currentEditId = null;
+            currentEditType = null;
+            document.querySelector('#statueForm button[type="submit"]').textContent = 'Ajouter Statue';
+            document.getElementById('cancelEditStatue').style.display = 'none';
+        }
+
+        function deleteStatue(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette statue ?')) {
+                fetch(`/api/statues/${id}`, { method: 'DELETE' })
+                    .then(response => response.json())
+                    .then(data => {
+                        showNotification(data.message);
+                        loadStatues();
+                    })
+                    .catch(error => {
+                        showNotification('Erreur lors de la suppression', 'error');
+                    });
+            }
+        }
+
+        // Sanctions
+        function loadSanctions() {
+            fetch('/api/sanctions')
+                .then(response => response.json())
+                .then(data => {
+                    const tbody = document.querySelector('#sanctionsTable tbody');
+                    tbody.innerHTML = '';
+                    
+                    data.forEach(sanction => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${sanction.pseudo}</td>
+                            <td><span class="badge ${sanction.type}">${sanction.type}</span></td>
+                            <td>${sanction.description}</td>
+                            <td>${sanction.duree || '-'}</td>
+                            <td>${formatDate(sanction.created_at)}</td>
+                            <td class="actions">
+                                <button class="btn-small btn-delete" onclick="deleteSanction(${sanction.id})">🗑️</button>
+                            </td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                })
+                .catch(error => {
+                    showNotification('Erreur lors du chargement des sanctions', 'error');
+                });
+        }
+
+        function deleteSanction(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette sanction/note ?')) {
+                fetch(`/api/sanctions/${id}`, { method: 'DELETE' })
+                    .then(response => response.json())
+                    .then(data => {
+                        showNotification(data.message);
+                        loadSanctions();
+                    })
+                    .catch(error => {
+                        showNotification('Erreur lors de la suppression', 'error');
+                    });
+            }
+        }
+
+        // Demandes Spéciales
+        function loadDemandes() {
+            fetch('/api/demandes-speciales')
+                .then(response => response.json())
+                .then(data => {
+                    const tbody = document.querySelector('#demandesTable tbody');
+                    tbody.innerHTML = '';
+                    
+                    data.forEach(demande => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${demande.titre}</td>
+                            <td>${demande.description}</td>
+                            <td><span class="badge priorite-${demande.priorite}">${demande.priorite}</span></td>
+                            <td>
+                                <select onchange="updateDemandeStatut(${demande.id}, this.value)" class="statut-select">
+                                    <option value="en_attente" ${demande.statut === 'en_attente' ? 'selected' : ''}>En attente</option>
+                                    <option value="en_cours" ${demande.statut === 'en_cours' ? 'selected' : ''}>En cours</option>
+                                    <option value="termine" ${demande.statut === 'termine' ? 'selected' : ''}>Terminé</option>
+                                </select>
+                            </td>
+                            <td>${formatDate(demande.created_at)}</td>
+                            <td class="actions">
+                                <button class="btn-small btn-delete" onclick="deleteDemande(${demande.id})">🗑️</button>
+                            </td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                })
+                .catch(error => {
+                    showNotification('Erreur lors du chargement des demandes', 'error');
+                });
+        }
+
+        function updateDemandeStatut(id, statut) {
+            fetch(`/api/demandes-speciales/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ statut })
+            })
+            .then(response => response.json())
+            .then(data => {
+                showNotification(data.message);
+                loadDashboard(); // Actualiser le dashboard
+            })
+            .catch(error => {
+                showNotification('Erreur lors de la modification', 'error');
+            });
+        }
+
+        function deleteDemande(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette demande ?')) {
+                fetch(`/api/demandes-speciales/${id}`, { method: 'DELETE' })
+                    .then(response => response.json())
+                    .then(data => {
+                        showNotification(data.message);
+                        loadDemandes();
+                        loadDashboard(); // Actualiser le dashboard
+                    })
+                    .catch(error => {
+                        showNotification('Erreur lors de la suppression', 'error');
+                    });
+            }
+        }
+
+        // Recherche
+        function performSearch() {
+            const pseudo = document.getElementById('searchPseudo').value.trim();
+            if (!pseudo) {
+                showNotification('Veuillez entrer un pseudo à rechercher', 'error');
+                return;
+            }
+
+            fetch(`/api/search/${encodeURIComponent(pseudo)}`)
+                .then(response => response.json())
+                .then(data => {
+                    displaySearchResults(data);
+                })
+                .catch(error => {
+                    showNotification('Erreur lors de la recherche', 'error');
+                });
+        }
+
+        function displaySearchResults(results) {
+            const resultsContainer = document.getElementById('searchResults');
+            let html = '';
+
+            // Double comptes
+            if (results.double_accounts.length > 0) {
+                html += '<div class="search-section"><h3>👥 Double Comptes</h3><div class="search-items">';
+                results.double_accounts.forEach(account => {
+                    html += `<div class="search-item">
+                        <strong>${account.pseudo1} ↔ ${account.pseudo2}</strong>
+                        <span class="badge ${account.type}">${account.type === 'freres' ? 'Frères' : 'Double Compte'}</span>
+                        ${account.notes ? `<p>${account.notes}</p>` : ''}
+                        <small>${formatDate(account.created_at)}</small>
+                    </div>`;
+                });
+                html += '</div></div>';
+            }
+
+            // Statues
+            if (results.statues.length > 0) {
+                html += '<div class="search-section"><h3>🗿 Statues</h3><div class="search-items">';
+                results.statues.forEach(statue => {
+                    html += `<div class="search-item">
+                        <strong>Joueur: ${statue.pseudo_joueur}</strong> - <strong>OB: ${statue.proprietaire_ob}</strong>
+                        <p>Coordonnées: ${statue.x}, ${statue.y}, ${statue.z}</p>
+                        ${statue.notes ? `<p>${statue.notes}</p>` : ''}
+                        <small>${formatDate(statue.created_at)}</small>
+                    </div>`;
+                });
+                html += '</div></div>';
+            }
+
+            // Sanctions
+            if (results.sanctions.length > 0) {
+                html += '<div class="search-section"><h3>⚠️ Sanctions</h3><div class="search-items">';
+                results.sanctions.forEach(sanction => {
+                    html += `<div class="search-item">
+                        <strong>${sanction.pseudo}</strong>
+                        <span class="badge ${sanction.type}">${sanction.type}</span>
+                        <p>${sanction.description}</p>
+                        ${sanction.duree ? `<p>Durée: ${sanction.duree}</p>` : ''}
+                        <small>${formatDate(sanction.created_at)}</small>
+                    </div>`;
+                });
+                html += '</div></div>';
+            }
+
+            if (html === '') {
+                html = '<div class="no-results">Aucun résultat trouvé pour ce pseudo.</div>';
+            }
+
+            resultsContainer.innerHTML = html;
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Vérifier l'authentification au chargement
+            checkAuth();
+
+            // Formulaires d'authentification
+            document.getElementById('show-register').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchAuthForm('register');
+            });
+
+            document.getElementById('show-login').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchAuthForm('login');
+            });
+
+            // Connexion
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                
+                fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(Object.fromEntries(formData))
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        showNotification(data.error, 'error');
+                    } else {
+                        showNotification(data.message);
+                        checkAuth();
+                    }
+                })
+                .catch(error => {
+                    showNotification('Erreur lors de la connexion', 'error');
+                });
+            });
+
+            // Inscription
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData);
+                
+                if (data.password !== data.confirmPassword) {
+                    showNotification('Les mots de passe ne correspondent pas', 'error');
+                    return;
+                }
+                
+                fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: data.username, password: data.password })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        showNotification(data.error, 'error');
+                    } else {
+                        showNotification(data.message);
+                        switchAuthForm('login');
+                        document.getElementById('registerForm').reset();
+                    }
+                })
+                .catch(error => {
+                    showNotification('Erreur lors de l\'inscription', 'error');
+                });
+            });
+
+            // Déconnexion
+            document.getElementById('logout-btn').addEventListener('click', function() {
+                fetch('/api/logout', { method: 'POST' })
+                    .then(() => {
+                        showNotification('Déconnecté avec succès');
+                        checkAuth();
+                    });
+            });
+
+            // Navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const section = this.dataset.section;
+                    showSection(section);
+                });
+            });
+
+            // Formulaire double comptes
+            document.getElementById('doubleAccountForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData);
+                
+                const url = currentEditId ? `/api/double-accounts/${currentEditId}` : '/api/double-accounts';
+                const method = currentEditId ? 'PUT' : 'POST';
+                
+                fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        showNotification(data.error, 'error');
+                    } else {
+                        showNotification(data.message);
+                        this.reset();
+                        loadDoubleAccounts();
+                        loadDashboard();
+                        if (currentEditId) cancelEditDouble();
+                    }
+                });
+            });
+
+            document.getElementById('cancelEditDouble').addEventListener('click', cancelEditDouble);
+
+            // Formulaire statues
+            document.getElementById('statueForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData);
+                
+                const url = currentEditId ? `/api/statues/${currentEditId}` : '/api/statues';
+                const method = currentEditId ? 'PUT' : 'POST';
+                
+                fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        showNotification(data.error, 'error');
+                    } else {
+                        showNotification(data.message);
+                        this.reset();
+                        loadStatues();
+                        loadDashboard();
+                        if (currentEditId) cancelEditStatue();
+                    }
+                });
+            });
+
+            document.getElementById('cancelEditStatue').addEventListener('click', cancelEditStatue);
+
+            // Formulaire sanctions
+            document.getElementById('sanctionForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData);
+                
+                fetch('/api/sanctions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        showNotification(data.error, 'error');
+                    } else {
+                        showNotification(data.message);
+                        this.reset();
+                        loadSanctions();
+                        loadDashboard();
+                    }
+                });
+            });
+
+            // Formulaire demandes
+            document.getElementById('demandeForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData);
+                
+                fetch('/api/demandes-speciales', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        showNotification(data.error, 'error');
+                    } else {
+                        showNotification(data.message);
+                        this.reset();
+                        loadDemandes();
+                        loadDashboard();
+                    }
+                });
+            });
+
+            // Recherche
+            document.getElementById('searchBtn').addEventListener('click', performSearch);
+            document.getElementById('searchPseudo').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
